@@ -52,7 +52,7 @@
 #let wired-code(it, numbers: false) = block(width: 100%, inset: 1em, fill: luma(97%))[
   #set align(left)
   #set par(first-line-indent: 0pt, justify: false)
-  #set text(size: 0.8em, ligatures: false)
+  #set text(ligatures: false)
   #grid(
     columns: (1fr, auto),
     gutter: 1em,
@@ -268,6 +268,12 @@
     show figure.where(kind: image): set figure(supplement: t.figure)
     show figure.where(kind: table): set figure(supplement: t.table)
     set figure.caption(separator: [: ])
+    show figure: set block(above: 1.6em, below: 1.6em)
+    show figure.caption: it => {
+      set text(size: 10pt)
+      strong[#it.supplement~#context it.counter.display(it.numbering)#it.separator]
+      it.body
+    }
     set math.equation(numbering: n => context "(" + chapter-number(here()) + str(n) + ")", supplement: t.equation)
 
     // references: "Capítulo 6", "Sección 6.1", "Figura 6.1", "Ecuación (6.1)"
@@ -325,7 +331,6 @@
     show selector.or(list, enum): set block(above: 19pt, below: 19pt)
 
     // code: "latex" (verbatim in typewriter, listings with a language as in LaTeX `listings`) or "wired"
-    show raw: set text(size: 12pt)
     set raw(theme: "listings.tmTheme") if code-style == "latex"
     show raw.where(block: true): it => if code-style == "wired" {
       block(above: 12pt, below: 12pt, wired-code(it, numbers: code-numbers))
